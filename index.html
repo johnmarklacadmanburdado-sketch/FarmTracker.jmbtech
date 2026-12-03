@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loreto's Farm Tracker</title>
+<meta name="author" content="JMBtech">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500;600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2f5d34">
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div class="landing" id="landingScreen">
+  <div class="landing-inner">
+    <header class="landing-top">
+      <div class="brand">
+        <span class="brand-mark">L</span>
+        <div class="brand-text">
+          <strong>Loreto's</strong>
+          <em>Farm Tracker</em>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggleLanding" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    </header>
+
+    <section class="landing-hero">
+      <p class="landing-eyebrow">Livestock ledger · Built for the farm</p>
+      <h1 class="landing-title">Every animal,<br>every naira,<br>accounted for.</h1>
+      <p class="landing-lead">
+        A simple farm management book for animal records, feed stock, breeding,
+        health, expenses, sales, and daily rounds — on your phone or computer.
+      </p>
+      <div class="landing-cta-row">
+        <button class="btn-primary landing-cta" id="enterAppBtn">Open Farm Ledger →</button>
+        <p class="landing-cta-note">Phone, tablet or PC · Sign-in protected</p>
+      </div>
+    </section>
+
+    <section class="landing-features">
+      <article class="landing-card">
+        <span class="landing-card-icon" aria-hidden="true">🐄</span>
+        <h3>Animal records</h3>
+        <p>Ear tags, species, breed, status, and notes in one herd book.</p>
+      </article>
+      <article class="landing-card">
+        <span class="landing-card-icon" aria-hidden="true">🌾</span>
+        <h3>Feed inventory</h3>
+        <p>Stock levels and reorder alerts so the pens never run empty.</p>
+      </article>
+      <article class="landing-card">
+        <span class="landing-card-icon" aria-hidden="true">❤️</span>
+        <h3>Health &amp; breeding</h3>
+        <p>Vaccinations, treatments, losses, and dam × sire due dates.</p>
+      </article>
+      <article class="landing-card">
+        <span class="landing-card-icon" aria-hidden="true">📊</span>
+        <h3>Money &amp; reports</h3>
+        <p>Expenses, sales, estimated profit, and exportable reports.</p>
+      </article>
+    </section>
+
+    <footer class="landing-foot">
+      <p>Every entry earns its keep.</p>
+      <p class="landing-credit">Built by <strong>JMBtech</strong></p>
+    </footer>
+  </div>
+</div>
+
+<!-- AUTH GATE -->
+<div class="auth-screen hidden" id="authScreen">
+  <div class="auth-box">
+    <div class="brand-mark large">L</div>
+    <h1 class="auth-title">LORETO'S FARM TRACKER</h1>
+    <p class="auth-sub" id="authSub">Sign in to access the farm ledger.</p>
+
+    <form id="authForm">
+      <div class="field">
+        <label for="authEmail">Email</label>
+        <input type="email" id="authEmail" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="authPassword">Password</label>
+        <input type="password" id="authPassword" required autocomplete="current-password" minlength="8">
+      </div>
+      <p class="auth-error" id="authError"></p>
+      <button type="submit" class="btn-primary auth-submit" id="authSubmitBtn">Sign In</button>
+    </form>
+
+    <button class="btn-ghost auth-toggle" id="authToggleMode">Need an account? Create one</button>
+    <p class="auth-footnote">Built by JMBtech</p>
+  </div>
+</div>
+
+<div class="app" id="appRoot">
+
+  <!-- Sidebar / Ledger tabs -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand">
+      <span class="brand-mark">L</span>
+      <div class="brand-text">
+        <strong>Loreto's</strong>
+        <em>Farm Tracker</em>
+      </div>
+    </div>
+    <div class="sync-status" id="syncStatusMobile"><span class="sync-dot"></span></div>
+    <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    <div class="topbar-date" id="topbarDate"></div>
+  </header>
+
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <span class="brand-mark large">L</span>
+      <div class="brand-text">
+        <strong>Loreto's</strong>
+        <em>Farm Tracker</em>
+      </div>
+      <button class="theme-toggle" id="themeToggleSidebar" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    </div>
+    <ul class="nav-list">
+      <li><button class="nav-tag active" data-view="dashboard"><span class="tag-hole"></span>Dashboard</button></li>
+      <li><button class="nav-tag" data-view="animals"><span class="tag-hole"></span>Animal Records</button></li>
+      <li><button class="nav-tag" data-view="feeds"><span class="tag-hole"></span>Feeds Inventory</button></li>
+      <li><button class="nav-tag" data-view="breeding"><span class="tag-hole"></span>Breeding Tracker</button></li>
+      <li><button class="nav-tag" data-view="health"><span class="tag-hole"></span>Mortality &amp; Health</button></li>
+      <li><button class="nav-tag" data-view="finance"><span class="tag-hole"></span>Expenses &amp; Sales</button></li>
+      <li><button class="nav-tag" data-view="activities"><span class="tag-hole"></span>Daily Activities</button></li>
+      <li><button class="nav-tag" data-view="reports"><span class="tag-hole"></span>Reports</button></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Every entry earns its keep.</p>
+      <div class="sync-status" id="syncStatus"><span class="sync-dot"></span><span id="syncStatusText">Checking…</span></div>
+      <p class="auth-user" id="authUserLine"></p>
+      <button class="btn-ghost" id="addStaffBtn">+ Add staff login</button>
+      <button class="btn-ghost sign-out-btn" id="signOutBtn">Sign out</button>
+      <p class="site-credit">Built by <strong>JMBtech</strong></p>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="content">
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Est. Profit — Livestock Ledger</p>
+          <h1>Dashboard</h1>
+        </div>
+      </div>
+
+      <div class="stamp-grid">
+        <div class="stamp-card">
+          <p class="stamp-label">Total Animals</p>
+          <p class="stamp-value" id="statAnimals">0</p>
+          <p class="stamp-sub" id="statAnimalsSub">on the farm now</p>
+        </div>
+        <div class="stamp-card">
+          <p class="stamp-label">Farm Capital</p>
+          <p class="stamp-value" id="statCapital">₱0</p>
+          <p class="stamp-sub">capital invested / added</p>
+        </div>
+        <div class="stamp-card">
+          <p class="stamp-label">Available Cash</p>
+          <p class="stamp-value" id="statCash">₱0</p>
+          <p class="stamp-sub">capital + income − expenses</p>
+        </div>
+        <div class="stamp-card">
+          <p class="stamp-label">Total Expenses</p>
+          <p class="stamp-value" id="statExpenses">₱0</p>
+          <p class="stamp-sub">all-time spend</p>
+        </div>
+        <div class="stamp-card">
+          <p class="stamp-label">Total Sales</p>
+          <p class="stamp-value" id="statSales">₱0</p>
+          <p class="stamp-sub">all-time income</p>
+        </div>
+        <div class="stamp-card profit">
+          <p class="stamp-label">Est. Profit</p>
+          <p class="stamp-value" id="statProfit">₱0</p>
+          <p class="stamp-sub" id="statProfitSub">sales minus expenses</p>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="ledger-card">
+          <div class="ledger-card-head">
+            <h2>Today's Tasks</h2>
+            <button class="btn-ghost" data-goto="activities">Open log →</button>
+          </div>
+          <ul class="mini-list" id="dashTasks"></ul>
+        </div>
+
+        <div class="ledger-card">
+          <div class="ledger-card-head">
+            <h2>Feed Alerts</h2>
+            <button class="btn-ghost" data-goto="feeds">Open inventory →</button>
+          </div>
+          <ul class="mini-list" id="dashFeedAlerts"></ul>
+        </div>
+
+        <div class="ledger-card">
+          <div class="ledger-card-head">
+            <h2>Health Watch</h2>
+            <button class="btn-ghost" data-goto="health">Open records →</button>
+          </div>
+          <ul class="mini-list" id="dashHealth"></ul>
+        </div>
+
+        <div class="ledger-card">
+          <div class="ledger-card-head">
+            <h2>Births Due</h2>
+            <button class="btn-ghost" data-goto="breeding">Open tracker →</button>
+          </div>
+          <ul class="mini-list" id="dashBreeding"></ul>
+        </div>
+
+        <div class="ledger-card">
+          <div class="ledger-card-head">
+            <h2>Herd by Species</h2>
+          </div>
+          <div id="dashSpecies" class="bar-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMAL RECORDS -->
+    <section class="view" id="view-animals">
+      <div class="view-head animal-view-head">
+        <div>
+          <p class="eyebrow">Herd management · Livestock register</p>
+          <h1>Animal Records</h1>
+          <p class="view-description">Keep every animal's identity, status and history in one place.</p>
+        </div>
+        <button class="btn-primary" data-open-form="animal"><span aria-hidden="true">＋</span> Add Animal</button>
+      </div>
+      <div class="animal-summary" aria-label="Animal summary">
+        <article class="animal-stat"><span class="animal-stat-icon">🐄</span><div><small>Total recorded</small><strong id="animalTotal">0</strong></div></article>
+        <article class="animal-stat"><span class="animal-stat-icon green">✓</span><div><small>Active herd</small><strong id="animalActive">0</strong></div></article>
+        <article class="animal-stat"><span class="animal-stat-icon blue">↗</span><div><small>Sold</small><strong id="animalSold">0</strong></div></article>
+        <article class="animal-stat"><span class="animal-stat-icon amber">!</span><div><small>Health entries</small><strong id="animalHealthAlerts">0</strong></div></article>
+      </div>
+      <div class="animal-tools">
+        <label class="animal-search-wrap"><span aria-hidden="true">⌕</span><input type="search" id="animalSearch" placeholder="Search tag, species or breed…" class="search-input" aria-label="Search animals"></label>
+        <select id="animalFilterStatus" class="select-input" aria-label="Filter animals by status">
+          <option value="">All statuses</option>
+          <option value="Active">Active</option>
+          <option value="Sold">Sold</option>
+          <option value="Deceased">Deceased</option>
+        </select>
+      </div>
+      <div id="animalCards" class="animal-card-list" aria-live="polite"></div>
+      <p class="empty-state animal-mobile-empty" id="animalsEmptyMobile">No animals yet. Add your first animal to start your herd register.</p>
+      <div class="table-wrap animal-desktop-table">
+        <table class="ledger-table" id="animalsTable">
+          <thead><tr>
+            <th>Tag</th><th>Species</th><th>Breed</th><th>Sex</th><th>DOB</th><th>Status</th><th>Notes</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty-state" id="animalsEmpty">No animals recorded yet. Tap "+ Add Animal" to start the herd book.</p>
+      </div>
+    </section>
+
+    <!-- FEEDS INVENTORY -->
+    <section class="view" id="view-feeds">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Stock &amp; reorder levels</p>
+          <h1>Feeds Inventory</h1>
+        </div>
+        <button class="btn-primary" data-open-form="feed">+ Add Feed</button>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger-table" id="feedsTable">
+          <thead><tr>
+            <th>Feed</th><th>Type</th><th>Quantity</th><th>Reorder at</th><th>Last restocked</th><th>Status</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty-state" id="feedsEmpty">No feed stock yet. Add your first bag or bale.</p>
+      </div>
+    </section>
+
+    <!-- BREEDING TRACKER -->
+    <section class="view" id="view-breeding">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Breeding date, gestation &amp; estimated farrowing</p>
+          <h1>Breeding Tracker</h1>
+        </div>
+        <button class="btn-primary" data-open-form="breeding">+ Add Record</button>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger-table" id="breedingTable">
+          <thead><tr>
+            <th>Dam Tag</th><th>Sire Tag</th><th>Breeding Date</th><th>Estimated Due Date / Countdown</th><th>Status</th><th>Offspring</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty-state" id="breedingEmpty">No breeding records yet.</p>
+      </div>
+    </section>
+
+    <!-- MORTALITY & HEALTH -->
+    <section class="view" id="view-health">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Vaccinations, treatments &amp; losses</p>
+          <h1>Mortality &amp; Health</h1>
+        </div>
+        <button class="btn-primary" data-open-form="health">+ Add Entry</button>
+      </div>
+      <div class="toolbar">
+        <select id="healthFilterType" class="select-input">
+          <option value="">All types</option>
+          <option value="Vaccination">Vaccination</option>
+          <option value="Treatment">Treatment</option>
+          <option value="Mortality">Mortality</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger-table" id="healthTable">
+          <thead><tr>
+            <th>Animal Tag</th><th>Type</th><th>Description</th><th>Date</th><th>Cost</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty-state" id="healthEmpty">No health records yet.</p>
+      </div>
+    </section>
+
+    <!-- EXPENSES & SALES -->
+    <section class="view" id="view-finance">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Every peso in, every peso out</p>
+          <h1>Expenses &amp; Sales</h1>
+        </div>
+        <button class="btn-primary" data-open-form="finance">+ Add Transaction</button>
+      </div>
+      <div class="toolbar">
+        <select id="financeFilterType" class="select-input">
+          <option value="">All transactions</option>
+          <option value="Capital">Capital</option>
+          <option value="Expense">Expenses</option>
+          <option value="Sale">Sales</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger-table" id="financeTable">
+          <thead><tr>
+            <th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty-state" id="financeEmpty">No transactions logged yet.</p>
+      </div>
+    </section>
+
+    <!-- DAILY ACTIVITIES -->
+    <section class="view" id="view-activities">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">The farm's daily rounds</p>
+          <h1>Daily Activities</h1>
+        </div>
+        <button class="btn-primary" data-open-form="activity">+ Add Task</button>
+      </div>
+      <div class="table-wrap">
+        <ul class="task-list" id="activitiesList"></ul>
+        <p class="empty-state" id="activitiesEmpty">No tasks logged yet. Add today's rounds.</p>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="view" id="view-reports">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">The whole farm, at a glance</p>
+          <h1>Reports</h1>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-ghost" id="exportBtn">Backup (.json) ↓</button>
+          <button class="btn-ghost" id="exportCsvBtn">Export CSV ↓</button>
+          <button class="btn-ghost" id="importBtn">Restore backup ↑</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="ledger-card">
+          <div class="ledger-card-head"><h2>Monthly Expenses vs Sales</h2></div>
+          <div id="monthlyChart" class="bar-chart tall"></div>
+        </div>
+        <div class="ledger-card">
+          <div class="ledger-card-head"><h2>Herd Status</h2></div>
+          <div id="statusChart" class="bar-chart"></div>
+        </div>
+        <div class="ledger-card">
+          <div class="ledger-card-head"><h2>Health Summary</h2></div>
+          <ul class="mini-list" id="reportHealth"></ul>
+        </div>
+        <div class="ledger-card">
+          <div class="ledger-card-head"><h2>Feed Reorder List</h2></div>
+          <ul class="mini-list" id="reportFeeds"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Modal for all forms -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add Entry</h3>
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+    <form id="modalForm"></form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
